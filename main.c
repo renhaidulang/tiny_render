@@ -9,8 +9,8 @@ TGA_color yellow = {.bgra = {0, 200, 255, 255}, TGA_FORMAT_RGB};
 static void
 line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
 {
-    for (float t = 0.0f; t <= 1.0f; t += 0.02f) {
-        int x = ax + (bx - ax) * t;
+    for (int x = ax; x <= bx; x++) {
+        float t = (float)(x - ax) / (float)(bx - ax);
         int y = ay + (by - ay) * t;
         TGA_image_set(image, x, y, color);
     }
