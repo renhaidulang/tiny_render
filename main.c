@@ -1,5 +1,7 @@
 #include "tga_image.h"
 
+#include <stdlib.h>
+
 TGA_color white  = {.bgra = {255, 255, 255, 255}, TGA_FORMAT_RGB};
 TGA_color green  = {.bgra = {0, 255, 0, 255}, TGA_FORMAT_RGB};
 TGA_color red    = {.bgra = {0, 0, 255, 255}, TGA_FORMAT_RGB};
@@ -17,6 +19,12 @@ swap(int *a, int *b)
 static void
 line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
 {
+    bool is_steep = abs(ax - bx) < abs(ay - by);
+    if (is_steep) {
+        swap(&ax, &ay);
+        swap(&bx, &by);
+    }
+
     if (ax > bx) {
         swap(&ax, &bx);
         swap(&ay, &by);
@@ -25,7 +33,10 @@ line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
     for (int x = ax; x <= bx; x++) {
         float t = (float)(x - ax) / (float)(bx - ax);
         int y = ay + (by - ay) * t;
-        TGA_image_set(image, x, y, color);
+        if (is_steep)
+            TGA_image_set(image, y, x, color);
+        else
+            TGA_image_set(image, x, y, color);
     }
 }
 
