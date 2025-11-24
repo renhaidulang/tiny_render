@@ -1,6 +1,20 @@
 #include "tga_image.h"
 
 TGA_color white  = {.bgra = {255, 255, 255, 255}, TGA_FORMAT_RGB};
+TGA_color green  = {.bgra = {0, 255, 0, 255}, TGA_FORMAT_RGB};
+TGA_color red    = {.bgra = {0, 0, 255, 255}, TGA_FORMAT_RGB};
+TGA_color blue   = {.bgra = {255, 128, 64, 255}, TGA_FORMAT_RGB};
+TGA_color yellow = {.bgra = {0, 200, 255, 255}, TGA_FORMAT_RGB};
+
+static void
+line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
+{
+    for (float t = 0.0f; t <= 1.0f; t += 0.02f) {
+        int x = ax + (bx - ax) * t;
+        int y = ay + (by - ay) * t;
+        TGA_image_set(image, x, y, color);
+    }
+}
 
 int
 main(int argc, char** argv)
@@ -20,6 +34,12 @@ main(int argc, char** argv)
     uint32_t by = 37;
     uint32_t cx = 62;
     uint32_t cy = 53;
+
+    line(ax, ay, bx, by, &frame_buffer, &blue);
+    line(cx, cy, bx, by, &frame_buffer, &green);
+    line(cx, cy, ax, ay, &frame_buffer, &yellow);
+    line(ax, ay, cx, cy, &frame_buffer, &red);
+
     TGA_image_set(&frame_buffer, ax, ay, &white);
     TGA_image_set(&frame_buffer, bx, by, &white);
     TGA_image_set(&frame_buffer, cx, cy, &white);
