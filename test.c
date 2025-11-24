@@ -25,17 +25,17 @@ line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
     }
 
     int y = ay;
-    float error = 0;
+    int error = 0;
     for (int x = ax; x <= bx; x++) {
         if (is_steep)
             TGA_image_set(image, y, x, color);
         else
             TGA_image_set(image, x, y, color);
 
-        error += (float)(by - ay) / (float)(bx - ax);
-        if (error >= 0.5) {
-            y++;
-            error -= 1.0;
+        error += 2 * (by - ay);
+        if (error > bx - ax) {
+            y += by > ay ? 1 : -1;
+            error -= 2 * (bx - ax);
         }
     }
 }
