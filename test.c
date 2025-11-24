@@ -24,13 +24,14 @@ line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
         swap(&ay, &by);
     }
 
+    float y = ay;
     for (int x = ax; x <= bx; x++) {
-        float t = (float)(x - ax) / (float)(bx - ax);
-        int y = ay + (by - ay) * t;
         if (is_steep)
             TGA_image_set(image, y, x, color);
         else
             TGA_image_set(image, x, y, color);
+
+        y += (float)(by - ay) / (float)(bx - ax);
     }
 }
 
