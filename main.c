@@ -7,8 +7,21 @@ TGA_color blue   = {.bgra = {255, 128, 64, 255}, TGA_FORMAT_RGB};
 TGA_color yellow = {.bgra = {0, 200, 255, 255}, TGA_FORMAT_RGB};
 
 static void
+swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+static void
 line (int ax, int ay, int bx, int by, TGA_image *image, TGA_color *color)
 {
+    if (ax > bx) {
+        swap(&ax, &bx);
+        swap(&ay, &by);
+    }
+
     for (int x = ax; x <= bx; x++) {
         float t = (float)(x - ax) / (float)(bx - ax);
         int y = ay + (by - ay) * t;
